@@ -1,0 +1,7 @@
+#!/bin/sh
+exec rg --line-number --no-heading \
+  --glob '!node_modules/**' \
+  --glob '!build/**' \
+  --glob '!dist/**' \
+  --glob '!.git/**' \
+  "$@"

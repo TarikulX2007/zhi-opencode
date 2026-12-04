@@ -1,0 +1,578 @@
+// OpenCode global config - speed + per-project isolation
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "default_agent": "Zhi-Coder",
+  "snapshots": false,
+  "formatter": false,
+  "watcher": {
+    "ignore": [
+      "**/node_modules/**",
+      "**/.git/**",
+      "**/.gradle/**",
+      "**/build/**",
+      "**/dist/**",
+      "**/.cache/**",
+      "**/tmp/**",
+      "**/.local/**",
+      "**/*.apk",
+      "**/*.zip",
+      "**/*.log",
+      "**/*.idsig",
+      "**/__pycache__/**"
+    ]
+  },
+  "permissions": [
+    {
+      "action": "external_directory",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "sudo *",
+      "effect": "ask"
+    }
+  ],
+  "agents": {
+    "Zhi-Coder": {
+      "mode": "primary",
+      "steps": 35,
+      "permissions": [
+        {
+          "action": "question",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "external_directory",
+          "resource": "*",
+          "effect": "ask"
+        }
+      ]
+    }
+  },
+  "providers": {
+    "opencode": {
+      "models": {
+        "seaglass-alpha-free": {
+          "settings": {
+            "reasoningEffort": "minimal"
+          }
+        },
+        "tidepool-alpha-free": {
+          "settings": {
+            "reasoningEffort": "minimal"
+          }
+        },
+        "hy4-flash-free": {
+          "settings": {
+            "reasoningEffort": "none"
+          }
+        },
+        "flint-40b-free": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "deepseek-v4.1-flash-free": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "nemotron-3.5-super-vl-free": {
+          "settings": {
+            "reasoningEffort": "none"
+          }
+        }
+      }
+    },
+    "tokenharbor": {
+      "models": {
+        "gemini-4-neon": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "gemini-4-neon-fast": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "gpt-6.2-astra": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "gpt-6.2-sol": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "gpt-6.2-astra-fast": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "gpt-6.2-sol-fast": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "qwen4-max": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "gemini-4-hydrogen": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "gemini-4-carbon": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "muse-ember": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "claude-fable-5.2": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "claude-fable-5.2-fast": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "inkling-2-small": {
+          "settings": {
+            "reasoningEffort": "minimal"
+          }
+        },
+        "glm-5.3-flashx-legal": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "gpt-6.1-terra": {
+          "settings": {
+            "reasoningEffort": "none"
+          }
+        },
+        "gpt-6.1-terra-fast": {
+          "settings": {
+            "reasoningEffort": "none"
+          }
+        },
+        "kimi-k3.1-pro": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "minimax-m3.1-flash": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "deepseek-v4.1-flash-1017-ultrafast": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "deepseek-v4.1-flash-1017": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "deepseek-v4.1-flash-1017-fast": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "gemini-4-argon": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "muse-wonder-1.0": {
+          "settings": {
+            "reasoningEffort": "minimal"
+          }
+        },
+        "claude-haiku-5.5": {
+          "settings": {
+            "reasoningEffort": "none"
+          }
+        },
+        "mistral-large-4": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "gpt-6.1-sol-fast": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "gpt-6.1-sol": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "claude-sonnet-5.5": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "gpt-6-luna-fast": {
+          "settings": {
+            "reasoningEffort": "none"
+          }
+        },
+        "claude-opus-5.5-fast": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "claude-opus-5.5": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "gpt-6-luna": {
+          "settings": {
+            "reasoningEffort": "none"
+          }
+        },
+        "gpt-6-sol-fast": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "gpt-6-sol": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "grok-4.7": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "glm-5.3-flashx": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "deepseek-v4.1-flash": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "deepseek-v4.1-flash:free": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "gpt-6-astra": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "gpt-6-astra-fast": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "gemini-3.8-flash": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "muse-spark-1-3": {
+          "settings": {
+            "reasoningEffort": "minimal"
+          }
+        },
+        "claude-fable-5.1": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "glm-5.3-flash": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "qwen3.8-flash": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "glm-5.3": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "glm-5.3-fast": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "qwen3.8-27b": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "gemini-3.7-flash": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "grok-4.6": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "muse-spark-1.2": {
+          "settings": {
+            "reasoningEffort": "minimal"
+          }
+        },
+        "qwen3.8-max": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "claude-opus-5-fast": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "claude-opus-5": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "gemini-3.6-flash": {
+          "settings": {
+            "reasoningEffort": "minimal"
+          }
+        },
+        "kimi-k3": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "kimi-k3-fast": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "gpt-5.6-sol-fast": {
+          "settings": {
+            "reasoningEffort": "none"
+          }
+        },
+        "gpt-5.6-terra-fast": {
+          "settings": {
+            "reasoningEffort": "none"
+          }
+        },
+        "gpt-5.6-luna": {
+          "settings": {
+            "reasoningEffort": "none"
+          }
+        },
+        "gpt-5.6-terra": {
+          "settings": {
+            "reasoningEffort": "none"
+          }
+        },
+        "gpt-5.6-sol": {
+          "settings": {
+            "reasoningEffort": "none"
+          }
+        },
+        "gpt-5.6-luna-fast": {
+          "settings": {
+            "reasoningEffort": "none"
+          }
+        },
+        "grok-4.5": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "claude-sonnet-5": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "glm-5.2": {
+          "settings": {
+            "reasoningEffort": "high"
+          }
+        },
+        "claude-fable-5": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "claude-opus-4.8": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "deepseek-v4-flash:free": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "deepseek-v4-pro": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "deepseek-v4-flash": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        "muse-spark-1.1": {
+          "settings": {
+            "reasoningEffort": "minimal"
+          }
+        },
+        "claude-sonnet-4.6": {
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        }
+      }
+    },
+    "google": {
+      "models": {
+        "gemini-4-neon": {
+          "settings": {
+            "thinkingLevel": "low",
+            "thinkingSummaries": "auto"
+          }
+        },
+        "gemini-4-hydrogen": {
+          "settings": {
+            "thinkingLevel": "low",
+            "thinkingSummaries": "auto"
+          }
+        },
+        "gemini-4-carbon": {
+          "settings": {
+            "thinkingLevel": "low",
+            "thinkingSummaries": "auto"
+          }
+        },
+        "gemini-4-argon": {
+          "settings": {
+            "thinkingLevel": "low",
+            "thinkingSummaries": "auto"
+          }
+        },
+        "gemini-3.8-flash": {
+          "settings": {
+            "thinkingLevel": "low",
+            "thinkingSummaries": "auto"
+          }
+        },
+        "gemini-flash-latest": {
+          "settings": {
+            "thinkingLevel": "low",
+            "thinkingSummaries": "auto"
+          }
+        },
+        "gemini-robotics-er-2-preview": {
+          "settings": {
+            "thinkingLevel": "minimal",
+            "thinkingSummaries": "auto"
+          }
+        },
+        "gemini-flash-lite-latest": {
+          "settings": {
+            "thinkingLevel": "minimal",
+            "thinkingSummaries": "auto"
+          }
+        },
+        "gemini-3.6-flash": {
+          "settings": {
+            "thinkingLevel": "minimal",
+            "thinkingSummaries": "auto"
+          }
+        },
+        "gemini-3.5-flash-lite": {
+          "settings": {
+            "thinkingLevel": "minimal",
+            "thinkingSummaries": "auto"
+          }
+        },
+        "gemma-4-26b-a4b-it": {
+          "settings": {
+            "thinkingLevel": "minimal"
+          }
+        },
+        "gemma-4-31b-it": {
+          "settings": {
+            "thinkingLevel": "minimal"
+          }
+        },
+        "gemini-pro-latest": {
+          "settings": {
+            "thinkingLevel": "low",
+            "thinkingSummaries": "auto"
+          }
+        },
+        "gemini-3.1-pro-preview-customtools": {
+          "settings": {
+            "thinkingLevel": "low",
+            "thinkingSummaries": "auto"
+          }
+        },
+        "gemini-3.1-pro-preview": {
+          "settings": {
+            "thinkingLevel": "low",
+            "thinkingSummaries": "auto"
+          }
+        },
+        "gemini-3-flash-preview": {
+          "settings": {
+            "thinkingLevel": "minimal",
+            "thinkingSummaries": "auto"
+          }
+        },
+        "gemini-2.5-flash-lite": {
+          "settings": {
+            "thinkingConfig": {
+              "includeThoughts": false,
+              "thinkingBudget": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "tool_output": {
+    "max_lines": 1500,
+    "max_bytes": 51200
+  },
+  "update": "disable",
+  "small_model": "opencode/big-pickle",
+  "lsp": false
+}

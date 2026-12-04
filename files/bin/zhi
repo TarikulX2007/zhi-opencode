@@ -1,0 +1,4 @@
+#!/bin/sh
+# `zhi` opens OpenCode (runs the opencode binary next to this script).
+self_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+exec "$self_dir/opencode" "$@"

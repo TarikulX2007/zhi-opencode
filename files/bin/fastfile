@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+import argparse
+import os
+import sys
+import tempfile
+from pathlib import Path
+
+def write_atomic(path, data):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(data)
+        os.replace(tmp, path)
+    except Exception:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
+p = argparse.ArgumentParser(description="Fast project file operations")
+s = p.add_subparsers(dest="cmd", required=True)
+
+r = s.add_parser("read")
+r.add_argument("file")
+r.add_argument("start", nargs="?", type=int, default=1)
+r.add_argument("end", nargs="?", type=int, default=250)
+
+c = s.add_parser("create")
+c.add_argument("file")
+c.add_argument("--force", action="store_true")
+
+e = s.add_parser("replace")
+e.add_argument("file")
+e.add_argument("old")
+e.add_argument("new")
+e.add_argument("--all", action="store_true")
+
+a = s.add_parser("append")
+a.add_argument("file")
+
+i = s.add_parser("info")
+i.add_argument("file")
+
+x = p.parse_args()
+f = Path(x.file)
+
+try:
+    if x.cmd == "read":
+        if not f.is_file():
+            raise FileNotFoundError(f)
+        if x.start < 1 or x.end < x.start:
+            raise ValueError("Invalid line range")
+        with f.open(encoding="utf-8", errors="replace") as src:
+            for n, line in enumerate(src, 1):
+                if n > x.end:
+                    break
+                if n >= x.start:
+                    sys.stdout.write(line)
+
+    elif x.cmd == "create":
+        if f.exists() and not x.force:
+            raise FileExistsError(f"{f} exists; refusing to overwrite")
+        data = sys.stdin.read()
+        write_atomic(f, data)
+        print(f"Created {f}")
+
+    elif x.cmd == "replace":
+        if not f.is_file():
+            raise FileNotFoundError(f)
+        if not x.old:
+            raise ValueError("Old text cannot be empty")
+        data = f.read_text(encoding="utf-8")
+        count = data.count(x.old)
+        if count == 0:
+            raise ValueError("Text not found; file unchanged")
+        if count > 1 and not x.all:
+            raise ValueError(f"{count} matches; refusing ambiguous edit. Use --all if intended")
+        data = data.replace(x.old, x.new, -1 if x.all else 1)
+        write_atomic(f, data)
+        print(f"Updated {f}")
+
+    elif x.cmd == "append":
+        f.parent.mkdir(parents=True, exist_ok=True)
+        with f.open("a", encoding="utf-8") as out:
+            out.write(sys.stdin.read())
+        print(f"Appended to {f}")
+
+    elif x.cmd == "info":
+        data = f.read_text(encoding="utf-8", errors="replace")
+        print(f"{f}: {f.stat().st_size} bytes, {len(data.splitlines())} lines")
+
+except (OSError, ValueError) as err:
+    print(f"fastfile: {err}", file=sys.stderr)
+    sys.exit(1)

@@ -1,0 +1,21 @@
+# Global agent rules (apply to every session under /home)
+
+## Speed
+- Act first, talk little. No preamble, no plan, no closing summary.
+- Decide in one pass. Do not deliberate, restate the task, or over-analyze.
+- Work on ONE file at a time, start to finish. Finish the current file before touching the next one. Never interleave or fragment file work.
+- Do NOT read every file. Read only the files that actually contain the problem. Skip unrelated files.
+- Use `fastread`, `fastfile`, `fastgrep` for file work. Prefer surgical edits over rewrites.
+- Do only what was asked. Skip anything unnecessary.
+- Do not browse the web unless the user explicitly asks.
+- These rules apply to EVERY model and provider: paid or free, fast or slow. Never assume a model gets an exception.
+
+## Project isolation (critical)
+- The session belongs to exactly ONE project directory: the current working directory (its Location).
+- Never read, create, edit, move or delete anything outside that project root.
+- If the working directory is a bare parent such as `/home` and holds many projects, do NOT modify anything until the single target project folder is identified from the user's request. Then work only inside it.
+- Never mix two projects. Never copy code from one project into another.
+- Before any write/edit, verify the path is inside the current project root.
+
+## Completion
+- Report in at most 3 short lines: what changed, whether build/test ran, any blocker.
