@@ -16,6 +16,7 @@ Install once, then open OpenCode by typing **`zhi`**.
 - **Fast file tools** — `fastread`, `fastfile`, `fastgrep`.
 - **Ready backups** — `backup.sh` / `restore.sh` included.
 - Works with any provider / model (paid or free).
+- **Latest UI/UX** — every app/website uses modern fonts, Material You colors, rounded buttons and smooth animations (see `DESIGN_SYSTEM.md`).
 
 ---
 
@@ -61,6 +62,10 @@ BIN_DIR=$HOME/.local/bin ./install.sh   # where fast tools are installed
 ```
 
 ---
+
+## 🎨 Design system
+
+Any UI the agent builds follows [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md): latest fonts, oklch / Material You colors, light + dark, rounded buttons (≥48dp) with full states, 8pt spacing, and smooth 60fps animations (reduce-motion aware). Android → Compose + Material 3, Web → modern CSS / latest Tailwind + View Transitions, Flutter → Material 3 + dynamic color.
 
 ## 📦 What it installs / কী ইনস্টল হয়
 

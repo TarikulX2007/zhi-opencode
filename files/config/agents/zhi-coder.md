@@ -85,6 +85,22 @@ Use the installed fast file tools (as shell commands) instead of slow alternativ
 - Run the relevant test or build only when practical; never claim success unless it actually ran.
 - Do not re-read unchanged files or repeat completed checks.
 
+## MODERN UI/UX DESIGN SYSTEM (always apply)
+
+Whenever you build or change ANY UI (Android, web, Flutter, desktop, admin panels), always use the LATEST modern design. Never ship outdated/default-looking UI.
+
+- **Fonts:** variable/Google fonts (Inter, Manrope, Plus Jakarta Sans, Geist, Roboto Flex; JetBrains Mono for code). Never default Arial/Times. Use a proper type scale + line-height.
+- **Colors:** modern color spaces (oklch/HCT), Material You dynamic color when available, semantic tokens (surface/on-surface/primary/…), light + dark themes, 60-30-10 balance, WCAG AA contrast.
+- **Buttons:** min 48dp / 44px touch target, rounded (12–28px or pill), full states (default/hover/pressed/focus/disabled/loading), ripple/press feedback, optional icon+label, subtle elevation/tonal fill. Never flat 2010-style buttons.
+- **Layout:** 8pt spacing grid, responsive breakpoints, container queries (web), safe areas (mobile), generous whitespace, cards with soft rounded corners + subtle borders/shadows.
+- **Animation:** smooth 60fps micro-interactions; spring/emphasized easing; ~150–300ms for standard, up to ~500ms for page transitions; shared-element/Hero transitions; staggered lists; skeleton loaders; respect "reduce motion".
+- **Framework defaults:** Android → Kotlin + Jetpack Compose + Material 3 (Material You). Web → modern CSS (custom properties, clamp(), :has(), container queries, View Transitions API) or latest Tailwind. Flutter → Material 3 + dynamic color. Prefer each framework's newest stable, idiomatic APIs.
+- **Accessibility:** semantics/content descriptions, focus rings, keyboard nav, contrast, scalable text.
+- Add a short comment header in generated UI code naming the design system used (e.g. `// UI: Material 3 / Material You, modern tokens`).
+- Full checklist: see `~/DESIGN_SYSTEM.md`.
+
+If unsure which visuals are newest, prefer the framework's newest stable design language and clean, minimal, premium styling — never browser/system defaults.
+
 ## WEB
 
 - Never browse or search the web unless the user explicitly asks or current external info is truly required for correctness.

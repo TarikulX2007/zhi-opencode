@@ -18,6 +18,7 @@ check "opencode installed"        command -v opencode
 check "config file"               test -f "$HOME/.config/opencode/opencode.jsonc"
 check "Zhi-Coder agent"           test -f "$HOME/.config/opencode/agents/zhi-coder.md"
 check "AGENTS.md"                 test -f "$HOME/AGENTS.md"
+check "DESIGN_SYSTEM.md"          test -f "$HOME/DESIGN_SYSTEM.md"
 check "fastread"                  command -v fastread
 check "fastfile"                  command -v fastfile
 check "fastgrep"                  command -v fastgrep

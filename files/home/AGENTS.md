@@ -17,5 +17,11 @@
 - Never mix two projects. Never copy code from one project into another.
 - Before any write/edit, verify the path is inside the current project root.
 
+## Modern UI/UX (always)
+- Any UI (app, web, admin panel) must use the LATEST design: modern variable fonts, oklch / Material You color tokens, light + dark, rounded buttons (≥48dp) with full states, 8pt spacing grid, and smooth 60fps animations (spring/emphasized easing, respect reduce-motion).
+- Use each framework's newest stable stack: Android = Compose + Material 3 / Material You; Web = modern CSS or latest Tailwind + View Transitions API; Flutter = Material 3 + dynamic color.
+- Never ship default/browser/OS-looking UI. Add a code comment naming the design system used.
+- Full checklist: `~/DESIGN_SYSTEM.md`.
+
 ## Completion
 - Report in at most 3 short lines: what changed, whether build/test ran, any blocker.

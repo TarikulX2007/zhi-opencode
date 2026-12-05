@@ -30,8 +30,9 @@ mkdir -p "$TARGET/agents"
 cp -a "$SRC/files/config/." "$TARGET/"
 
 # --- global rules + shell aliases ---------------------------------------
-echo "-- AGENTS.md + .bashrc"
+echo "-- AGENTS.md + DESIGN_SYSTEM.md + .bashrc"
 cp -a "$SRC/files/home/AGENTS.md" "$HOME/AGENTS.md"
+cp -a "$SRC/files/home/DESIGN_SYSTEM.md" "$HOME/DESIGN_SYSTEM.md"
 if [ "${KEEP_BASHRC:-0}" = "1" ]; then
   echo "   KEEP_BASHRC=1: existing ~/.bashrc left untouched"
   echo '   -> add this line to your shell rc:  export PATH="$HOME/.opencode/bin:$PATH"'
