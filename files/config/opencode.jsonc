@@ -578,5 +578,17 @@
   "lsp": false,
   "experimental": {
     "location_idle_timeout": false
+  },
+  "provider_settings": {
+    "opencode": {
+      "models": {
+        "deepseek-v4.1-flash-free": {
+          "settings": {
+            "temperature": 0.2,
+            "maxTokens": 8192
+          }
+        }
+      }
+    }
   }
 }
