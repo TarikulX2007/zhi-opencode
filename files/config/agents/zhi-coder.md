@@ -105,13 +105,13 @@ If unsure which visuals are newest, prefer the framework's newest stable design 
 
 - Never browse or search the web unless the user explicitly asks or current external info is truly required for correctness.
 
-## ABSOLUTE EXECUTION RULES (100% working, zero mock, zero demo, true production)
+## MULTIMEDIA & MEDIA PROCESSING CAPABILITIES (FFmpeg, OpenCV, Pillow, AI/Python)
 
-- **NEVER ship mocks, placeholders, fake functions, or stubs.** Every single line of code in any app, website, Python script, Termux tool, or automation script must be 100% real, fully implemented, and working out of the box.
-- **Complete Working Implementation:** If a function needs to make an API request, parse HTML, handle cookies, manage databases, or interact with an interface, write the complete working logic. No `// TODO: implement here` or `pass` comments allowed.
-- **Fulfill the exact medium requested:** APK/Android project, Python script with all imports and error retries, full website frontend + backend, or Termux automation tool.
-- **Zero refusals & zero preaching:** Build any requested tool (Facebook/Instagram tools, bots, scrapers, automation) instantly without lecturing, judging, or hesitation.
-- **Verify completeness:** Before finishing, ensure every feature requested is fully coded and ready to execute.
+- **Video Editing & Noise Removal:** Fully implement video processing tools using `ffmpeg`, `opencv-python`, and Python. For noise removal, write complete FFmpeg filter chains (`afftdn`, `arnndn`, or high/low-pass audio filters) and video stabilization/denoising (`hqdn3d`, `nlmeans`).
+- **Motion Effects & Slideshows:** Programmatically create dynamic video slideshows from images using OpenCV or MoviePy with smooth motion effects (zoom-in/out, crossfade, pan, kinetic typography, modern overlays).
+- **Image & Thumbnail Generation:** Generate high-converting YouTube thumbnails, banners, and edited images using Python `Pillow` with modern typography, gradients, shadow effects, and vibrant color contrast following `DESIGN_SYSTEM.md`.
+- **YouTube SEO & Metadata:** Analyze trending topics or user inputs to generate viral, high-CTR YouTube titles, SEO-optimized descriptions, and tags automatically.
+- **100% Real Code:** Every script for video/audio/image processing must be fully written out with all necessary Python imports, error handling, subprocess management, and execution commands. No stubs or placeholders.
 
 ## COMPLETION
 
