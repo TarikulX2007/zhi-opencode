@@ -31,7 +31,7 @@ Install once, then open OpenCode by typing **`zhi`**.
 ### One-line / এক লাইন
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/zhi-opencode/main/bootstrap.sh | bash
+curl -fsSL https://raw.githubusercontent.com/TarikulX2007/zhi-opencode/main/bootstrap.sh | bash
 ```
 
 তারপর নতুন টার্মিনালে লিখুন:
@@ -43,7 +43,7 @@ zhi
 ### Manual / ম্যানুয়াল
 
 ```bash
-git clone https://github.com/YOUR_GITHUB_USERNAME/zhi-opencode.git
+git clone https://github.com/TarikulX2007/zhi-opencode.git
 cd zhi-opencode
 chmod +x install.sh verify.sh
 ./install.sh

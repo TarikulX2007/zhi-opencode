@@ -2,7 +2,7 @@
 # One-line installer for Zhi-Coder (downloads the repo and runs install.sh).
 set -euo pipefail
 
-REPO="${ZHI_REPO:-YOUR_GITHUB_USERNAME/zhi-opencode}"
+REPO="${ZHI_REPO:-TarikulX2007/zhi-opencode}"
 BRANCH="${ZHI_BRANCH:-main}"
 
 echo "== Zhi-Coder bootstrap =="
