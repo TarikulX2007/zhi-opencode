@@ -106,3 +106,7 @@ command opencode api get /api/config
 ## 📄 License
 
 MIT — see [LICENSE](LICENSE).
+
+## 🗄️ Backup & restore
+
+`backup.sh` and `restore.sh` are included. See [RESTORE_GUIDE.md](RESTORE_GUIDE.md).
