@@ -459,7 +459,8 @@
             "reasoningEffort": "low"
           }
         }
-      }
+      },
+      "disabled": true
     },
     "google": {
       "models": {
@@ -574,5 +575,8 @@
   },
   "update": "disable",
   "small_model": "opencode/big-pickle",
-  "lsp": false
+  "lsp": false,
+  "experimental": {
+    "location_idle_timeout": false
+  }
 }
